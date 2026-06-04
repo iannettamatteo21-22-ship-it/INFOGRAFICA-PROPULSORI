@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Evoluzione della Propulsione Aeronautica</title>
+<style>
+  :root {
+    --blue-50:#E6F1FB;--blue-200:#85B7EB;--blue-400:#378ADD;--blue-600:#185FA5;--blue-800:#0C447C;
+    --teal-50:#E1F5EE;--teal-200:#5DCAA5;--teal-600:#0F6E56;--teal-800:#085041;
+    --coral-50:#FAECE7;--coral-200:#F0997B;--coral-400:#D85A30;--coral-600:#993C1D;--coral-800:#712B13;
+    --amber-50:#FAEEDA;--amber-200:#EF9F27;--amber-600:#854F0B;--amber-800:#633806;
+    --purple-50:#EEEDFE;--purple-200:#AFA9EC;--purple-400:#7F77DD;--purple-600:#534AB7;--purple-800:#3C3489;
+    --gray-50:#F1EFE8;--gray-100:#D3D1C7;--gray-200:#B4B2A9;--gray-600:#5F5E5A;--gray-800:#444441;
+    --green-50:#EAF3DE;--green-200:#97C459;--green-600:#3B6D11;
+    --red-400:#E24B4A;--red-600:#A32D2D;
+    --bg:#ffffff;--bg2:#f7f7f5;--bg3:#f0efe9;
+    --text:#1a1a18;--text2:#5F5E5A;--text3:#888780;
+    --border:#e0dfd8;--border2:#c8c7bf;
+    --radius:12px;--radius-sm:8px;
+    --shadow:0 2px 12px rgba(0,0,0,0.07);
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#1c1c1a;--bg2:#242422;--bg3:#2c2c2a;
+      --text:#f0efe9;--text2:#B4B2A9;--text3:#888780;
+      --border:#3a3a38;--border2:#4a4a48;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--blue-600) 0%,var(--purple-600) 100%);color:#fff;padding:3rem 2rem 2rem;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'✈';font-size:180px;position:absolute;right:-20px;top:-30px;opacity:0.07;line-height:1;}
+  .hero h1{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;margin-bottom:.6rem;letter-spacing:-.02em;}
+  .hero p{font-size:1rem;opacity:.88;max-width:680px;margin:0 auto;}
+  .hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:.25rem .9rem;font-size:.8rem;margin-bottom:1rem;letter-spacing:.04em;}
+
+  /* NAV TABS */
+  .nav{display:flex;gap:0;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;overflow-x:auto;}
+  .nav-btn{flex:1;min-width:140px;padding:.85rem .5rem;background:none;border:none;border-bottom:3px solid transparent;color:var(--text2);font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;}
+  .nav-btn:hover{background:var(--bg3);color:var(--text);}
+  .nav-btn.active{border-bottom-color:var(--blue-400);color:var(--blue-600);background:var(--bg);}
+  @media(prefers-color-scheme:dark){.nav-btn.active{color:#85B7EB;}}
+
+  /* SECTIONS */
+  .section{display:none;padding:2rem;max-width:900px;margin:0 auto;animation:fadeIn .3s ease;}
+  .section.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* CARDS */
+  .card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;transition:box-shadow .2s,border-color .2s;}
+  .card:hover{box-shadow:var(--shadow);border-color:var(--border2);}
+  .card-title{font-size:1.05rem;font-weight:600;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;}
+  .card-body{color:var(--text2);font-size:.92rem;line-height:1.7;}
+  .tag{display:inline-block;padding:.2rem .65rem;border-radius:20px;font-size:.75rem;font-weight:500;margin:.15rem;}
+  .tag-blue{background:var(--blue-50);color:var(--blue-800);}
+  .tag-coral{background:var(--coral-50);color:var(--coral-800);}
+  .tag-teal{background:var(--teal-50);color:var(--teal-800);}
+  .tag-amber{background:var(--amber-50);color:var(--amber-800);}
+  .tag-purple{background:var(--purple-50);color:var(--purple-800);}
+  @media(prefers-color-scheme:dark){
+    .tag-blue{background:#0C447C;color:#B5D4F4;}
+    .tag-coral{background:#4A1B0C;color:#F5C4B3;}
+    .tag-teal{background:#04342C;color:#9FE1CB;}
+    .tag-amber{background:#412402;color:#FAC775;}
+    .tag-purple{background:#26215C;color:#CECBF6;}
+  }
+
+  /* ENGINE SELECTOR */
+  .engine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem;}
+  .engine-card{background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius);padding:1.25rem;cursor:pointer;transition:all .2s;text-align:center;}
+  .engine-card:hover{border-color:var(--blue-400);background:var(--blue-50);}
+  .engine-card.selected{border-color:var(--blue-400);background:var(--blue-50);box-shadow:0 0 0 3px rgba(55,138,221,.15);}
+  @media(prefers-color-scheme:dark){
+    .engine-card:hover,.engine-card.selected{background:#0C447C22;border-color:#378ADD;}
+  }
+  .engine-icon{font-size:2.8rem;margin-bottom:.5rem;display:block;}
+  .engine-name{font-weight:600;font-size:.95rem;margin-bottom:.25rem;}
+  .engine-sub{color:var(--text3);font-size:.8rem;}
+
+  .engine-detail{background:var(--bg2);border-radius:var(--radius);padding:1.5rem;border-left:4px solid var(--blue-400);display:none;}
+  .engine-detail.visible{display:block;animation:fadeIn .25s ease;}
+  .detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:1rem;}
+  .detail-stat{background:var(--bg);border-radius:var(--radius-sm);padding:1rem;text-align:center;border:1px solid var(--border);}
+  .stat-val{font-size:1.4rem;font-weight:700;color:var(--blue-600);}
+  .stat-label{color:var(--text3);font-size:.78rem;margin-top:.2rem;}
+  @media(prefers-color-scheme:dark){.stat-val{color:#85B7EB;}}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:2rem;}
+  .timeline::before{content:'';position:absolute;left:.6rem;top:0;bottom:0;width:2px;background:var(--border2);}
+  .tl-item{position:relative;margin-bottom:1.75rem;}
+  .tl-dot{position:absolute;left:-1.95rem;top:.2rem;width:14px;height:14px;border-radius:50%;border:2px solid var(--blue-400);background:var(--bg);z-index:1;transition:transform .2s;}
+  .tl-item:hover .tl-dot{transform:scale(1.4);background:var(--blue-400);}
+  .tl-year{font-size:.8rem;font-weight:600;color:var(--blue-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem;}
+  .tl-title{font-weight:600;margin-bottom:.3rem;}
+  .tl-desc{color:var(--text2);font-size:.9rem;}
+
+  /* THERMODYNAMIC CYCLE */
+  .cycle-container{display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+  .cycle-svg-wrap{width:100%;max-width:520px;}
+  .cycle-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;width:100%;}
+  .step-card{border-radius:var(--radius-sm);padding:1rem;border:1px solid var(--border);cursor:pointer;transition:all .2s;}
+  .step-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+  .step-num{font-size:1.5rem;font-weight:700;margin-bottom:.3rem;}
+  .step-title{font-weight:600;margin-bottom:.25rem;font-size:.92rem;}
+  .step-desc{font-size:.82rem;color:var(--text2);}
+
+  /* PERFORMANCE CHART */
+  .chart-wrap{background:var(--bg2);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;}
+  .chart-svg{width:100%;overflow:visible;}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem;justify-content:center;}
+  .legend-item{display:flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--text2);}
+  .legend-dot{width:12px;height:12px;border-radius:50%;}
+
+  /* QUIZ */
+  .quiz-q{background:var(--bg2);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;}
+  .quiz-q-text{font-weight:600;margin-bottom:1rem;font-size:1rem;}
+  .quiz-options{display:flex;flex-direction:column;gap:.5rem;}
+  .quiz-opt{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem;cursor:pointer;font-size:.9rem;transition:all .2s;text-align:left;}
+  .quiz-opt:hover:not(.answered){border-color:var(--blue-400);background:var(--blue-50);}
+  .quiz-opt.correct{background:var(--teal-50);border-color:var(--teal-600);color:var(--teal-800);}
+  .quiz-opt.wrong{background:var(--coral-50);border-color:var(--coral-600);color:var(--coral-800);}
+  @media(prefers-color-scheme:dark){
+    .quiz-opt:hover:not(.answered){background:#0C447C22;border-color:#378ADD;}
+    .quiz-opt.correct{background:#04342C;border-color:#0F6E56;color:#9FE1CB;}
+    .quiz-opt.wrong{background:#4A1B0C;border-color:#993C1D;color:#F5C4B3;}
+  }
+  .quiz-feedback{margin-top:.75rem;padding:.75rem 1rem;border-radius:var(--radius-sm);font-size:.88rem;display:none;}
+  .quiz-feedback.show{display:block;}
+  .quiz-feedback.ok{background:var(--teal-50);color:var(--teal-800);}
+  .quiz-feedback.ko{background:var(--coral-50);color:var(--coral-800);}
+  @media(prefers-color-scheme:dark){
+    .quiz-feedback.ok{background:#04342C;color:#9FE1CB;}
+    .quiz-feedback.ko{background:#4A1B0C;color:#F5C4B3;}
+  }
+  .quiz-score{text-align:center;padding:2rem;font-size:1.5rem;font-weight:700;display:none;}
+
+  /* CAMPINI */
+  .campini-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+  @media(max-width:600px){.campini-wrap{grid-template-columns:1fr;}}
+
+  /* PROGRESS */
+  .progress-bar-wrap{background:var(--bg3);border-radius:4px;height:8px;margin:.4rem 0 .6rem;}
+  .progress-bar{height:100%;border-radius:4px;transition:width .6s ease;}
+
+  /* SECTION HEADING */
+  .sec-head{margin-bottom:1.75rem;}
+  .sec-head h2{font-size:1.4rem;font-weight:700;margin-bottom:.35rem;}
+  .sec-head p{color:var(--text2);font-size:.92rem;}
+  .divider{height:1px;background:var(--border);margin:1.5rem 0;}
+
+  /* FOOTER */
+  footer{text-align:center;padding:1.5rem;color:var(--text3);font-size:.8rem;border-top:1px solid var(--border);}
+
+  /* Responsive */
+  @media(max-width:600px){
+    .section{padding:1.25rem;}
+    .hero{padding:2rem 1.25rem 1.5rem;}
+    .nav-btn{min-width:100px;font-size:.8rem;}
+  }
+
+  .highlight-box{background:var(--amber-50);border-left:4px solid var(--amber-200);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1rem 0;}
+  @media(prefers-color-scheme:dark){.highlight-box{background:#412402;border-left-color:#EF9F27;}}
+  .highlight-box strong{color:var(--amber-800);}
+  @media(prefers-color-scheme:dark){.highlight-box strong{color:#FAC775;}}
+
+  button.btn-primary{background:var(--blue-600);color:#fff;border:none;border-radius:var(--radius-sm);padding:.65rem 1.4rem;font-size:.9rem;font-weight:500;cursor:pointer;transition:background .2s;}
+  button.btn-primary:hover{background:var(--blue-800);}
+  button.btn-sec{background:transparent;color:var(--text2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:.65rem 1.4rem;font-size:.9rem;cursor:pointer;transition:all .2s;}
+  button.btn-sec:hover{background:var(--bg3);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">ESAME DI STATO · PROPULSIONE AERONAUTICA</div>
+  <h1>L'Evoluzione della Propulsione Aeronautica</h1>
+  <p>Dal pistone al reattore: fisica, termodinamica e architetture a confronto. Un percorso interattivo per prepararti all'esame.</p>
+</div>
+
+<nav class="nav" role="navigation" aria-label="Sezioni">
+  <button class="nav-btn active" onclick="showSection('intro')" data-section="intro">🏠 Panoramica</button>
+  <button class="nav-btn" onclick="showSection('storia')" data-section="storia">📅 Storia</button>
+  <button class="nav-btn" onclick="showSection('motori')" data-section="motori">⚙️ Motori</button>
+  <button class="nav-btn" onclick="showSection('fisica')" data-section="fisica">🔬 Fisica</button>
+  <button class="nav-btn" onclick="showSection('prestazioni')" data-section="prestazioni">📊 Prestazioni</button>
+  <button class="nav-btn" onclick="showSection('quiz')" data-section="quiz">✏️ Quiz</button>
+</nav>
+
+<!-- ============================================================ PANORAMICA -->
+<section class="section active" id="intro">
+  <div class="sec-head">
+    <h2>Panoramica generale</h2>
+    <p>Il XX secolo ha visto la propulsione aerea evolvere radicalmente, passando dal semplice motore a pistoni ai sofisticati turboreattori che muovono gli aerei moderni.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 Di cosa tratta questa infografica</div>
+    <div class="card-body">
+      Il percorso esplora <strong>tre grandi aree tematiche</strong>: la transizione tecnologica incarnata dal Campini-Caproni C.C.2, i principi fisici e termodinamici che governano i motori (Ciclo di Brayton-Joule, Terzo Principio di Newton) e il confronto tra le moderne architetture motoristiche.
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.25rem;">
+    <div class="detail-stat" style="border-top:3px solid var(--blue-400);">
+      <div class="stat-val" style="font-size:1.8rem;">3</div>
+      <div class="stat-label">Architetture motoristiche a confronto</div>
+    </div>
+    <div class="detail-stat" style="border-top:3px solid var(--coral-400);">
+      <div class="stat-val" style="font-size:1.8rem;">1941</div>
+      <div class="stat-label">Volo inaugurale Campini-Caproni (Milano–Roma)</div>
+    </div>
+    <div class="detail-stat" style="border-top:3px solid var(--teal-600);">
+      <div class="stat-val" style="font-size:1.8rem;">4</div>
+      <div class="stat-label">Fasi del Ciclo di Brayton-Joule</div>
+    </div>
+    <div class="detail-stat" style="border-top:3px solid var(--purple-400);">
+      <div class="stat-val" style="font-size:1.8rem;">Mach</div>
+      <div class="stat-label">Unità di velocità usata in aviazione</div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <strong>💡 Come usare questa pagina:</strong> usa le schede in alto per navigare tra le sezioni. Ogni sezione è interattiva: clicca sui motori per confrontarli, esplora il ciclo termodinamico, analizza il grafico delle prestazioni e mettiti alla prova con il quiz finale!
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card-title" style="margin-bottom:1rem;">🗺️ Mappa del percorso</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;">
+    <div onclick="showSection('storia')" class="card" style="cursor:pointer;text-align:center;padding:1rem;">
+      <div style="font-size:2rem;margin-bottom:.4rem;">📅</div>
+      <div style="font-weight:600;font-size:.9rem;">Storia</div>
+      <div style="color:var(--text3);font-size:.78rem;">Dal 1903 ad oggi</div>
+    </div>
+    <div onclick="showSection('motori')" class="card" style="cursor:pointer;text-align:center;padding:1rem;">
+      <div style="font-size:2rem;margin-bottom:.4rem;">⚙️</div>
+      <div style="font-weight:600;font-size:.9rem;">Motori</div>
+      <div style="color:var(--text3);font-size:.78rem;">3 architetture</div>
+    </div>
+    <div onclick="showSection('fisica')" class="card" style="cursor:pointer;text-align:center;padding:1rem;">
+      <div style="font-size:2rem;margin-bottom:.4rem;">🔬</div>
+      <div style="font-weight:600;font-size:.9rem;">Fisica</div>
+      <div style="color:var(--text3);font-size:.78rem;">Brayton-Joule</div>
+    </div>
+    <div onclick="showSection('prestazioni')" class="card" style="cursor:pointer;text-align:center;padding:1rem;">
+      <div style="font-size:2rem;margin-bottom:.4rem;">📊</div>
+      <div style="font-weight:600;font-size:.9rem;">Prestazioni</div>
+      <div style="color:var(--text3);font-size:.78rem;">Grafici comparativi</div>
+    </div>
+    <div onclick="showSection('quiz')" class="card" style="cursor:pointer;text-align:center;padding:1rem;">
+      <div style="font-size:2rem;margin-bottom:.4rem;">✏️</div>
+      <div style="font-weight:600;font-size:.9rem;">Quiz</div>
+      <div style="color:var(--text3);font-size:.78rem;">Mettiti alla prova</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ STORIA -->
+<section class="section" id="storia">
+  <div class="sec-head">
+    <h2>La storia della propulsione aeronautica</h2>
+    <p>Un secolo di innovazione che ha trasformato il modo di volare.</p>
+  </div>
+
+  <div class="campini-wrap" style="margin-bottom:1.5rem;">
+    <div class="card" style="border-top:3px solid var(--blue-400);">
+      <div class="card-title">✈️ Il Motoreattore (Termogetto)</div>
+      <div class="card-body">
+        Sistema <strong>ibrido</strong> dove un motore a pistoni aziona un compressore per generare spinta. Rappresenta l'anello di congiunzione tra la tecnologia tradizionale e quella a reazione pura.
+        <div style="margin-top:.75rem;">
+          <span class="tag tag-blue">Tecnologia ibrida</span>
+          <span class="tag tag-amber">Fase di transizione</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--coral-400);">
+      <div class="card-title">⚠️ Limiti tecnologici</div>
+      <div class="card-body">
+        Il Campini-Caproni risultò <strong>più lento degli aerei a elica tradizionali</strong> a causa del peso eccessivo. Una dimostrazione di come l'innovazione non garantisce sempre superiorità immediata.
+        <div style="margin-top:.75rem;">
+          <span class="tag tag-coral">Peso elevato</span>
+          <span class="tag tag-coral">Efficienza ridotta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background:var(--blue-50);border-color:var(--blue-200);">
+    <div class="card-title" style="color:var(--blue-800);">🗓️ Campini-Caproni C.C.2 — Primo aereo a reazione italiano</div>
+    <div class="card-body" style="color:var(--blue-800);">
+      Costruito nel <strong>1940</strong>, effettuò il primo volo il <strong>27 agosto 1940</strong> e compì il celebre volo <strong>Milano–Roma nel 1941</strong>, primo volo a reazione tra due città italiane. Progettato da Secondo Campini con la collaborazione di Caproni.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card-title" style="margin-bottom:1.25rem;">📅 Timeline dell'aviazione a reazione</div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1903</div>
+      <div class="tl-title">Wright Flyer</div>
+      <div class="tl-desc">I fratelli Wright effettuano il primo volo a motore della storia a Kitty Hawk, North Carolina. Motore a pistoni da 12 CV, propulsori a elica.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1930</div>
+      <div class="tl-title">Brevetto di Frank Whittle</div>
+      <div class="tl-desc">L'ingegnere britannico Frank Whittle brevetta il principio del turboreattore. In parallelo, Hans von Ohain lavora alla stessa idea in Germania.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:var(--coral-400);"></div>
+      <div class="tl-year">1940</div>
+      <div class="tl-title">Campini-Caproni C.C.2 🇮🇹</div>
+      <div class="tl-desc">Primo aereo a reazione italiano. Sistema ibrido pistone-compressore. Volo Milano–Roma nel 1941: primo volo a reazione tra due città al mondo.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1944</div>
+      <div class="tl-title">Messerschmitt Me 262</div>
+      <div class="tl-desc">Primo aereo a getto operativo in combattimento. Due turboreattori Junkers Jumo 004. Velocità massima 870 km/h, nettamente superiore agli aerei a elica alleati.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1952</div>
+      <div class="tl-title">De Havilland Comet — Era del jet commerciale</div>
+      <div class="tl-desc">Primo aereo di linea a reazione. Introduce il turbogetto nell'aviazione civile, aprendo la strada al trasporto aereo di massa.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:var(--teal-600);"></div>
+      <div class="tl-year">1969</div>
+      <div class="tl-title">Boeing 747 e Turbofan</div>
+      <div class="tl-desc">Il "Jumbo Jet" con motori turbofan ad alto rapporto di diluizione rivoluziona l'efficienza del trasporto aereo, riducendo drasticamente i consumi.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="border-color:var(--teal-600);"></div>
+      <div class="tl-year">Oggi</div>
+      <div class="tl-title">Turbofan ad altissimo rapporto di diluizione</div>
+      <div class="tl-desc">Motori come il CFM LEAP e il Pratt &amp; Whitney GTF raggiungono rendimenti straordinari. La ricerca si concentra su propulsione elettrica ibrida e a idrogeno.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MOTORI -->
+<section class="section" id="motori">
+  <div class="sec-head">
+    <h2>Le architetture motoristiche a confronto</h2>
+    <p>Clicca su un motore per scoprirne le caratteristiche dettagliate.</p>
+  </div>
+
+  <div class="engine-grid">
+    <div class="engine-card" onclick="selectEngine('turboprop')" id="ec-turboprop">
+      <span class="engine-icon">🌀</span>
+      <div class="engine-name">Turboelica</div>
+      <div class="engine-sub">Turboprop</div>
+    </div>
+    <div class="engine-card" onclick="selectEngine('turbofan')" id="ec-turbofan">
+      <span class="engine-icon">💨</span>
+      <div class="engine-name">Turboventola</div>
+      <div class="engine-sub">Turbofan</div>
+    </div>
+    <div class="engine-card" onclick="selectEngine('turbojet')" id="ec-turbojet">
+      <span class="engine-icon">🚀</span>
+      <div class="engine-name">Turbogetto</div>
+      <div class="engine-sub">Turbojet</div>
+    </div>
+  </div>
+
+  <div class="engine-detail" id="engine-detail">
+    <div id="engine-content"></div>
+    <div class="detail-grid" id="engine-stats"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card-title" style="margin-bottom:1rem;">⚖️ Tabella di confronto rapido</div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:.88rem;">
+      <thead>
+        <tr style="background:var(--bg3);">
+          <th style="padding:.75rem 1rem;text-align:left;border-bottom:2px solid var(--border2);font-weight:600;">Caratteristica</th>
+          <th style="padding:.75rem 1rem;text-align:center;border-bottom:2px solid var(--border2);font-weight:600;color:var(--blue-600);">Turboelica</th>
+          <th style="padding:.75rem 1rem;text-align:center;border-bottom:2px solid var(--border2);font-weight:600;color:var(--teal-600);">Turbofan</th>
+          <th style="padding:.75rem 1rem;text-align:center;border-bottom:2px solid var(--border2);font-weight:600;color:var(--coral-600);">Turbogetto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:.65rem 1rem;">Velocità ottimale</td>
+          <td style="padding:.65rem 1rem;text-align:center;"><span class="tag tag-blue">&lt; 600 km/h</span></td>
+          <td style="padding:.65rem 1rem;text-align:center;"><span class="tag tag-teal">700–900 km/h</span></td>
+          <td style="padding:.65rem 1rem;text-align:center;"><span class="tag tag-coral">&gt; 900 km/h</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);background:var(--bg2);">
+          <td style="padding:.65rem 1rem;">Efficienza a bassa velocità</td>
+          <td style="padding:.65rem 1rem;text-align:center;">⭐⭐⭐⭐⭐</td>
+          <td style="padding:.65rem 1rem;text-align:center;">⭐⭐⭐⭐</td>
+          <td style="padding:.65rem 1rem;text-align:center;">⭐⭐</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:.65rem 1rem;">Consumo di carburante</td>
+          <td style="padding:.65rem 1rem;text-align:center;">Basso</td>
+          <td style="padding:.65rem 1rem;text-align:center;">Medio</td>
+          <td style="padding:.65rem 1rem;text-align:center;">Alto</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);background:var(--bg2);">
+          <td style="padding:.65rem 1rem;">Quote operative</td>
+          <td style="padding:.65rem 1rem;text-align:center;">Basse/medie</td>
+          <td style="padding:.65rem 1rem;text-align:center;">Medie/alte</td>
+          <td style="padding:.65rem 1rem;text-align:center;">Molto alte</td>
+        </tr>
+        <tr>
+          <td style="padding:.65rem 1rem;">Impiego tipico</td>
+          <td style="padding:.65rem 1rem;text-align:center;">Voli regionali</td>
+          <td style="padding:.65rem 1rem;text-align:center;">Aviazione civile</td>
+          <td style="padding:.65rem 1rem;text-align:center;">Aerei militari</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ FISICA -->
+<section class="section" id="fisica">
+  <div class="sec-head">
+    <h2>Fisica e termodinamica della propulsione</h2>
+    <p>I principi scientifici che permettono il volo a reazione.</p>
+  </div>
+
+  <div class="card" style="border-top:3px solid var(--purple-400);">
+    <div class="card-title">🔭 Terzo Principio di Newton — Azione e Reazione</div>
+    <div class="card-body">
+      La spinta è generata dall'accelerazione di una massa d'aria verso il retro. Per ogni azione (espulsione dei gas) esiste una reazione uguale e contraria (spinta in avanti).
+      <div style="margin:1rem 0;padding:1rem;background:var(--bg2);border-radius:var(--radius-sm);text-align:center;font-size:1.1rem;font-weight:600;letter-spacing:.05em;">
+        F = m × Δv
+      </div>
+      <span class="tag tag-purple">F = forza propulsiva</span>
+      <span class="tag tag-purple">m = portata d'aria (kg/s)</span>
+      <span class="tag tag-purple">Δv = variazione di velocità</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card-title" style="margin-bottom:1.25rem;">🔄 Il Ciclo di Brayton-Joule — clicca su ogni fase</div>
+
+  <div class="cycle-container">
+    <svg class="chart-svg cycle-svg-wrap" viewBox="0 0 500 260" style="max-width:500px;">
+      <!-- arrows -->
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#888780"/>
+        </marker>
+      </defs>
+      <!-- bg cycle path -->
+      <path d="M 80,180 Q 160,50 250,50 Q 340,50 420,180 Q 340,240 250,240 Q 160,240 80,180 Z" fill="none" stroke="var(--border2)" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <!-- Phase nodes -->
+      <!-- 1: Compressione -->
+      <g onclick="highlightPhase(1)" style="cursor:pointer;" id="phase1">
+        <circle cx="120" cy="130" r="42" fill="#E6F1FB" stroke="#378ADD" stroke-width="2"/>
+        <text x="120" y="125" text-anchor="middle" font-size="11" font-weight="600" fill="#0C447C">1. Compres-</text>
+        <text x="120" y="140" text-anchor="middle" font-size="11" font-weight="600" fill="#0C447C">sione</text>
+        <text x="120" y="155" text-anchor="middle" font-size="9" fill="#185FA5">⬆ P, T</text>
+      </g>
+      <!-- 2: Combustione -->
+      <g onclick="highlightPhase(2)" style="cursor:pointer;" id="phase2">
+        <circle cx="250" cy="78" r="42" fill="#FAEEDA" stroke="#EF9F27" stroke-width="2"/>
+        <text x="250" y="73" text-anchor="middle" font-size="11" font-weight="600" fill="#633806">2. Combus-</text>
+        <text x="250" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#633806">tione</text>
+        <text x="250" y="103" text-anchor="middle" font-size="9" fill="#854F0B">⬆⬆ T, isobara</text>
+      </g>
+      <!-- 3: Espansione -->
+      <g onclick="highlightPhase(3)" style="cursor:pointer;" id="phase3">
+        <circle cx="380" cy="130" r="42" fill="#FAECE7" stroke="#D85A30" stroke-width="2"/>
+        <text x="380" y="125" text-anchor="middle" font-size="11" font-weight="600" fill="#712B13">3. Espansione</text>
+        <text x="380" y="140" text-anchor="middle" font-size="11" font-weight="600" fill="#712B13">in turbina</text>
+        <text x="380" y="155" text-anchor="middle" font-size="9" fill="#993C1D">⬇ P, T → lavoro</text>
+      </g>
+      <!-- 4: Scarico -->
+      <g onclick="highlightPhase(4)" style="cursor:pointer;" id="phase4">
+        <circle cx="250" cy="210" r="42" fill="#E1F5EE" stroke="#1D9E75" stroke-width="2"/>
+        <text x="250" y="205" text-anchor="middle" font-size="11" font-weight="600" fill="#085041">4. Scarico /</text>
+        <text x="250" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#085041">Spinta</text>
+        <text x="250" y="235" text-anchor="middle" font-size="9" fill="#0F6E56">⬆ v gas → F</text>
+      </g>
+      <!-- arrows between phases -->
+      <line x1="158" y1="108" x2="205" y2="88" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="290" y1="88" x2="342" y2="108" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="380" y1="172" x2="295" y2="200" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="205" y1="220" x2="160" y2="166" stroke="#888780" stroke-width="1.5" marker-end="url(#arr)"/>
+    </svg>
+
+    <!-- Phase detail box -->
+    <div id="phase-detail" style="width:100%;background:var(--bg2);border-radius:var(--radius);padding:1.25rem;border-left:4px solid var(--blue-400);display:none;">
+      <div id="phase-content"></div>
+    </div>
+
+    <div class="cycle-steps">
+      <div class="step-card" onclick="highlightPhase(1)" style="border-top:3px solid var(--blue-400);">
+        <div class="step-num" style="color:var(--blue-600);">①</div>
+        <div class="step-title">Compressione</div>
+        <div class="step-desc">Il compressore aumenta pressione e temperatura dell'aria aspirata.</div>
+      </div>
+      <div class="step-card" onclick="highlightPhase(2)" style="border-top:3px solid #EF9F27;">
+        <div class="step-num" style="color:var(--amber-600);">②</div>
+        <div class="step-title">Combustione isobara</div>
+        <div class="step-desc">Il carburante brucia a pressione costante, aumentando drasticamente la temperatura.</div>
+      </div>
+      <div class="step-card" onclick="highlightPhase(3)" style="border-top:3px solid var(--coral-400);">
+        <div class="step-num" style="color:var(--coral-600);">③</div>
+        <div class="step-title">Espansione in turbina</div>
+        <div class="step-desc">I gas si espandono muovendo la turbina, che aziona il compressore.</div>
+      </div>
+      <div class="step-card" onclick="highlightPhase(4)" style="border-top:3px solid var(--teal-600);">
+        <div class="step-num" style="color:var(--teal-600);">④</div>
+        <div class="step-title">Scarico — Spinta</div>
+        <div class="step-desc">I gas vengono espulsi ad alta velocità generando la forza propulsiva.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="highlight-box">
+    <strong>⚠️ Il compromesso fondamentale Spinta / Efficienza:</strong><br>
+    Più spinta (velocità del getto elevata) comporta generalmente una minore efficienza propulsiva. Il turbofan risolve questo compromesso aumentando la portata d'aria (grande fan) a velocità moderate, ottenendo alta spinta con buon rendimento.
+  </div>
+</section>
+
+<!-- ============================================================ PRESTAZIONI -->
+<section class="section" id="prestazioni">
+  <div class="sec-head">
+    <h2>Analisi delle prestazioni</h2>
+    <p>Confronto del rendimento propulsivo in funzione della velocità di crociera.</p>
+  </div>
+
+  <div class="chart-wrap">
+    <svg class="chart-svg" viewBox="0 0 600 320" id="perf-chart">
+      <!-- Grid -->
+      <line x1="70" y1="20" x2="70" y2="270" stroke="var(--border)" stroke-width="1"/>
+      <line x1="70" y1="270" x2="570" y2="270" stroke="var(--border)" stroke-width="1"/>
+      <!-- Y grid lines -->
+      <line x1="70" y1="70" x2="570" y2="70" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="70" y1="120" x2="570" y2="120" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="70" y1="170" x2="570" y2="170" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="70" y1="220" x2="570" y2="220" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <!-- Y labels -->
+      <text x="60" y="74" text-anchor="end" font-size="10" fill="var(--text3)">Ecc.</text>
+      <text x="60" y="124" text-anchor="end" font-size="10" fill="var(--text3)">Alto</text>
+      <text x="60" y="174" text-anchor="end" font-size="10" fill="var(--text3)">Med.</text>
+      <text x="60" y="224" text-anchor="end" font-size="10" fill="var(--text3)">Basso</text>
+      <!-- X labels -->
+      <text x="70" y="288" text-anchor="middle" font-size="10" fill="var(--text3)">200</text>
+      <text x="170" y="288" text-anchor="middle" font-size="10" fill="var(--text3)">400</text>
+      <text x="270" y="288" text-anchor="middle" font-size="10" fill="var(--text3)">600</text>
+      <text x="370" y="288" text-anchor="middle" font-size="10" fill="var(--text3)">800</text>
+      <text x="470" y="288" text-anchor="middle" font-size="10" fill="var(--text3)">1000+</text>
+      <text x="320" y="308" text-anchor="middle" font-size="11" fill="var(--text2)">Velocità (km/h)</text>
+      <text x="20" y="150" text-anchor="middle" font-size="11" fill="var(--text2)" transform="rotate(-90,20,150)">Rendimento propulsivo</text>
+
+      <!-- Motoelica/Alternativo - dark blue, peaks at low speed -->
+      <polyline id="line-piston" points="70,55 120,50 170,55 220,80 270,120 320,165 370,205 420,238 470,258 520,268" fill="none" stroke="#0C447C" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <!-- Turboelica - blue, peaks at medium-low speed -->
+      <polyline id="line-turboprop" points="70,150 120,95 170,65 220,60 270,70 320,95 370,128 420,165 470,200 520,230" fill="none" stroke="#378ADD" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <!-- Turbofan - teal, peaks at medium speed -->
+      <polyline id="line-turbofan" points="70,210 120,170 170,135 220,105 270,90 320,88 370,95 420,115 470,148 520,185" fill="none" stroke="#1D9E75" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <!-- Turbogetto - coral, peaks at high speed -->
+      <polyline id="line-turbojet" points="70,250 120,230 170,205 220,175 270,145 320,120 370,100 420,88 470,82 520,85" fill="none" stroke="#D85A30" stroke-width="2.5" stroke-linejoin="round"/>
+
+      <!-- Labels -->
+      <text x="125" y="42" font-size="10" font-weight="600" fill="#0C447C">Motoelica</text>
+      <text x="178" y="58" font-size="10" font-weight="600" fill="#378ADD">Turboelica</text>
+      <text x="330" y="80" font-size="10" font-weight="600" fill="#1D9E75">Turbofan</text>
+      <text x="440" y="74" font-size="10" font-weight="600" fill="#D85A30">Turbogetto</text>
+    </svg>
+  </div>
+
+  <div class="chart-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#0C447C;"></div>Motoelica / Alternativo</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#378ADD;"></div>Turboelica (Turboprop)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1D9E75;"></div>Turbofan / Turboventola</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#D85A30;"></div>Turbogetto (Turbojet)</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+    <div class="card">
+      <div class="card-title" style="color:var(--blue-800);">🌀 Turboelica — 0.6–0.7 Mach</div>
+      <div class="card-body">
+        <div style="font-size:.85rem;color:var(--text2);margin-bottom:.6rem;">Rendimento massimo a basse velocità</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:90%;background:var(--blue-400);"></div></div>
+        <span class="tag tag-blue">Voli regionali</span>
+        <span class="tag tag-blue">ATR 72, Q400</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--teal-800);">💨 Turbofan — 0.8–0.9 Mach</div>
+      <div class="card-body">
+        <div style="font-size:.85rem;color:var(--text2);margin-bottom:.6rem;">Miglior bilanciamento spinta/consumi</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:85%;background:var(--teal-200);"></div></div>
+        <span class="tag tag-teal">Standard commerciale</span>
+        <span class="tag tag-teal">A320, B737</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--coral-800);">🚀 Turbogetto — &gt; Mach 1</div>
+      <div class="card-body">
+        <div style="font-size:.85rem;color:var(--text2);margin-bottom:.6rem;">Alte velocità, alte quote. Alto consumo.</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:70%;background:var(--coral-200);"></div></div>
+        <span class="tag tag-coral">Militare</span>
+        <span class="tag tag-coral">Mach &gt; 2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ QUIZ -->
+<section class="section" id="quiz">
+  <div class="sec-head">
+    <h2>Quiz — Mettiti alla prova!</h2>
+    <p>10 domande sulla propulsione aeronautica. Ottimo per prepararsi all'esame.</p>
+  </div>
+
+  <div id="quiz-container"></div>
+  <div class="quiz-score" id="quiz-score"></div>
+  <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem;" id="quiz-actions">
+    <button class="btn-primary" onclick="checkQuiz()" id="btn-check">Controlla risposte</button>
+    <button class="btn-sec" onclick="resetQuiz()" id="btn-reset">Ricomincia quiz</button>
+  </div>
+</section>
+
+<footer>
+  Infografica interattiva sulla propulsione aeronautica · Preparazione Esame di Stato<br>
+  Fonti: Principi di propulsione aeronautica, Ciclo di Brayton-Joule, Storia dell'aviazione italiana
+</footer>
+
+<script>
+// --- NAVIGATION ---
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`[data-section="${id}"]`).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// --- ENGINE DETAIL ---
+const engines = {
+  turboprop: {
+    icon: '🌀',
+    name: 'Turboelica (Turboprop)',
+    color: '#378ADD',
+    borderColor: 'var(--blue-400)',
+    desc: 'Il turboreattore aziona un grande propulsore a pale attraverso un riduttore di giri. La maggior parte della potenza (circa 90%) viene convertita in coppia per l\'elica, e solo una piccola parte viene utilizzata come spinta del getto di scarico. È la soluzione ottimale per voli regionali e di breve-medio raggio.',
+    tags: ['Voli regionali','ATR 72','Bombardier Q400','0.6–0.7 Mach'],
+    tagClass: 'tag-blue',
+    stats: [
+      {val:'0.6–0.7', label:'Mach ottimale'},
+      {val:'~30%', label:'Efficienza termica'},
+      {val:'~90%', label:'Potenza a elica'},
+      {val:'Basso', label:'Consumo relativo'}
+    ]
+  },
+  turbofan: {
+    icon: '💨',
+    name: 'Turboventola (Turbofan)',
+    color: '#1D9E75',
+    borderColor: 'var(--teal-600)',
+    desc: 'Aggiunge un grande fan frontale che accelera una grande massa d\'aria attorno al nucleo del motore (flusso secondario). Il rapporto di diluizione (bypass ratio) indica quanta aria passa esternamente al nucleo. I motori moderni hanno rapporti 10:1 o superiori. È lo standard dell\'aviazione commerciale moderna per il miglior bilanciamento tra spinta ed efficienza.',
+    tags: ['Standard aviazione civile','Boeing 737','Airbus A320','0.8 Mach'],
+    tagClass: 'tag-teal',
+    stats: [
+      {val:'0.8–0.9', label:'Mach ottimale'},
+      {val:'~40%', label:'Efficienza termica'},
+      {val:'10:1+', label:'Rapporto diluizione moderno'},
+      {val:'Medio', label:'Consumo relativo'}
+    ]
+  },
+  turbojet: {
+    icon: '🚀',
+    name: 'Turbogetto (Turbojet)',
+    color: '#D85A30',
+    borderColor: 'var(--coral-400)',
+    desc: 'La forma più pura di propulsione a reazione: tutta la spinta proviene dall\'accelerazione dei gas di scarico. Aria aspirata → compressa → carburante iniettato e combusto → gas espulsi ad alta velocità. Eccelle ad alte velocità e quote elevate, ma il consumo di carburante a basse velocità è proibitivo. Usato principalmente in applicazioni militari.',
+    tags: ['Militare','Supersonico','F-16','Mach > 1'],
+    tagClass: 'tag-coral',
+    stats: [
+      {val:'>1', label:'Mach ottimale'},
+      {val:'~25%', label:'Efficienza termica'},
+      {val:'Alto', label:'Consumo relativo'},
+      {val:'>15km', label:'Quota operativa'}
+    ]
+  }
+};
+
+function selectEngine(id) {
+  document.querySelectorAll('.engine-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('ec-'+id).classList.add('selected');
+  const e = engines[id];
+  const det = document.getElementById('engine-detail');
+  const cont = document.getElementById('engine-content');
+  const stats = document.getElementById('engine-stats');
+  det.style.borderLeftColor = e.borderColor;
+  cont.innerHTML = `<div style="font-size:1.1rem;font-weight:600;margin-bottom:.5rem;">${e.icon} ${e.name}</div><p style="color:var(--text2);font-size:.9rem;margin-bottom:.75rem;">${e.desc}</p>${e.tags.map(t=>`<span class="tag ${e.tagClass}">${t}</span>`).join('')}`;
+  stats.innerHTML = e.stats.map(s=>`<div class="detail-stat"><div class="stat-val">${s.val}</div><div class="stat-label">${s.label}</div></div>`).join('');
+  det.classList.add('visible');
+}
+
+// --- BRAYTON PHASES ---
+const phases = {
+  1: {color:'#378ADD', title:'① Compressione', text:'Il compressore, azionato dalla turbina, aspira e comprime l\'aria aumentandone pressione e temperatura. In un turbofan moderno, il rapporto di compressione può arrivare a 40:1. Più alta è la compressione, maggiore è l\'efficienza termica del ciclo.'},
+  2: {color:'#EF9F27', title:'② Combustione isobara', text:'Il carburante (kerosene) viene iniettato e brucia in camera di combustione a pressione costante (isobara). La temperatura raggiunge i 1500–2000°C. Questo apporto di calore è la fonte energetica del ciclo: Q_in = Cp × (T3 - T2).'},
+  3: {color:'#D85A30', title:'③ Espansione in turbina', text:'I gas ad alta temperatura e pressione si espandono nella turbina, cedendo lavoro meccanico. Questo lavoro aziona il compressore (e il fan nei turbofan). Il processo è adiabatico: L_turbina = Cp × (T3 - T4).'},
+  4: {color:'#1D9E75', title:'④ Scarico / Spinta', text:'I gas vengono accelerati nell\'ugello di scarico e espulsi ad alta velocità. Per il Terzo Principio di Newton, questa azione genera una reazione uguale e contraria: la spinta. F = ṁ × (v_jet - v_∞).'}
+};
+
+function highlightPhase(n) {
+  const p = phases[n];
+  const det = document.getElementById('phase-detail');
+  const cont = document.getElementById('phase-content');
+  det.style.borderLeftColor = p.color;
+  cont.innerHTML = `<div style="font-weight:600;font-size:1rem;margin-bottom:.5rem;color:${p.color}">${p.title}</div><p style="color:var(--text2);font-size:.9rem;">${p.text}</p>`;
+  det.classList.add('visible');
+  det.style.display = 'block';
+}
+
+// --- QUIZ ---
+const questions = [
+  {q:'Qual è il principio fisico alla base della propulsione a reazione?', opts:['Primo Principio di Newton','Secondo Principio di Newton','Terzo Principio di Newton','Legge di Ohm'], ans:2, exp:'Il Terzo Principio di Newton afferma che per ogni azione esiste una reazione uguale e contraria: i gas espulsi all\'indietro generano la spinta in avanti.'},
+  {q:'Il Campini-Caproni C.C.2 è definito "motoreattore". Cosa significa?', opts:['È un puro turboreattore','È un sistema ibrido: motore a pistoni + compressore','È un motore elettrico','È un turbofan a basso bypass'], ans:1, exp:'Il motoreattore è un sistema ibrido dove un motore alternativo a pistoni aziona un compressore che genera la spinta a reazione.'},
+  {q:'Quale architettura motoristica è ideale per voli regionali a basse velocità (0.6–0.7 Mach)?', opts:['Turbogetto','Turbofan ad alto bypass','Turboelica (Turboprop)','Ramjet'], ans:2, exp:'Il turboprop converte quasi tutta la potenza in coppia per l\'elica, garantendo massima efficienza propulsiva a velocità subsoniche moderate.'},
+  {q:'Nel Ciclo di Brayton-Joule, la combustione avviene in quale condizione?', opts:['Volume costante (isocora)','Pressione costante (isobara)','Temperatura costante (isoterma)','Entropia costante (adiabatica)'], ans:1, exp:'Il ciclo di Brayton-Joule è un ciclo termodinamico aperto con combustione isobara (a pressione costante), a differenza del ciclo Otto (motori a pistoni) che è isocoro.'},
+  {q:'Qual è il principale vantaggio del turbofan rispetto al turbogetto?', opts:['Raggiunge velocità supersoniche più elevate','Migliore bilanciamento tra spinta ed efficienza nei voli commerciali','Pesa molto meno','Non richiede carburante di aviazione'], ans:1, exp:'Il turbofan aggiunge un grande fan che accelera molta aria a velocità moderata, ottenendo alta spinta con consumi ridotti: è lo standard dell\'aviazione commerciale.'},
+  {q:'In quale anno fu effettuato il volo Milano-Roma del Campini-Caproni C.C.2?', opts:['1935','1939','1941','1944'], ans:2, exp:'Il volo Milano–Roma del Campini-Caproni C.C.2 fu effettuato nel 1941, rappresentando il primo volo a reazione tra due città italiane e tra le prime al mondo.'},
+  {q:'Cosa rappresenta il "rapporto di diluizione" (bypass ratio) in un turbofan?', opts:['Il rapporto tra la portata d\'aria esterna al nucleo e quella interna','Il rapporto di compressione del compressore','La differenza di pressione tra entrata e uscita','La temperatura massima della camera di combustione'], ans:0, exp:'Il bypass ratio esprime quanta aria passa esternamente al nucleo caldo rispetto a quella che lo attraversa. Un valore alto (es. 10:1) indica maggiore efficienza.'},
+  {q:'Cosa succede all\'efficienza propulsiva se si aumenta eccessivamente la velocità del getto?', opts:['Aumenta proporzionalmente','Rimane costante','Diminuisce perché il compromesso spinta/efficienza si deteriora','Raddoppia'], ans:2, exp:'Il compromesso fondamentale: più alta è la velocità del getto (più spinta), minore è l\'efficienza propulsiva. Il turbofan risolve questo aumentando la portata piuttosto che la velocità.'},
+  {q:'In quale delle quattro fasi del ciclo Brayton-Joule viene prodotta la spinta?', opts:['Compressione','Combustione isobara','Espansione in turbina','Scarico/ugello'], ans:3, exp:'I gas vengono accelerati nell\'ugello di scarico e espulsi ad alta velocità. Per il Terzo Principio di Newton, questa espulsione genera la spinta propulsiva.'},
+  {q:'Qual è il limite tecnologico principale che rese il Campini-Caproni inferiore agli aerei a elica dell\'epoca?', opts:['Mancanza di carburante adeguato','Il peso eccessivo del sistema ibrido','L\'assenza di un pilota automatico','La mancanza di finanziamenti governativi'], ans:1, exp:'Il sistema ibrido pistone+compressore comportava un peso molto elevato, rendendo il velivolo più lento dei contemporanei aerei a elica nonostante la tecnologia innovativa.'}
+];
+
+let userAnswers = new Array(questions.length).fill(-1);
+let checked = false;
+
+function buildQuiz() {
+  const c = document.getElementById('quiz-container');
+  c.innerHTML = questions.map((q,i) => `
+    <div class="quiz-q" id="qq-${i}">
+      <div class="quiz-q-text">${i+1}. ${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o,j) => `<button class="quiz-opt" id="qo-${i}-${j}" onclick="selectOpt(${i},${j})">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qf-${i}"></div>
+    </div>`).join('');
+  checked = false;
+  userAnswers.fill(-1);
+  document.getElementById('quiz-score').style.display = 'none';
+  document.getElementById('btn-check').style.display = '';
+}
+
+function selectOpt(q, opt) {
+  if (checked) return;
+  userAnswers[q] = opt;
+  document.querySelectorAll(`[id^="qo-${q}-"]`).forEach(b => {
+    b.style.fontWeight = '';
+    b.style.borderWidth = '';
+  });
+  const btn = document.getElementById(`qo-${q}-${opt}`);
+  btn.style.borderWidth = '2px';
+}
+
+function checkQuiz() {
+  if (checked) return;
+  let score = 0;
+  questions.forEach((q,i) => {
+    const ua = userAnswers[i];
+    const fb = document.getElementById(`qf-${i}`);
+    if (ua === -1) { fb.innerHTML = '⚠️ Non hai selezionato una risposta.'; fb.className = 'quiz-feedback show ko'; return; }
+    if (ua === q.ans) {
+      score++;
+      document.getElementById(`qo-${i}-${ua}`).classList.add('correct');
+      fb.innerHTML = '✅ Corretto! ' + q.exp;
+      fb.className = 'quiz-feedback show ok';
+    } else {
+      document.getElementById(`qo-${i}-${ua}`).classList.add('wrong');
+      document.getElementById(`qo-${i}-${q.ans}`).classList.add('correct');
+      fb.innerHTML = '❌ Sbagliato. ' + q.exp;
+      fb.className = 'quiz-feedback show ko';
+    }
+    document.querySelectorAll(`[id^="qo-${i}-"]`).forEach(b => b.classList.add('answered'));
+  });
+  checked = true;
+  const scoreEl = document.getElementById('quiz-score');
+  const pct = Math.round(score/questions.length*100);
+  const emoji = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : '📚';
+  scoreEl.innerHTML = `${emoji} Risultato: ${score}/${questions.length} (${pct}%)<br><span style="font-size:1rem;font-weight:400;color:var(--text2);">${pct>=80?'Ottimo! Sei ben preparato per l\'esame.':pct>=60?'Buono! Ripasssa i punti sbagliati.':'Rileggi la teoria e riprova!'}</span>`;
+  scoreEl.style.display = 'block';
+  document.getElementById('btn-check').style.display = 'none';
+  scoreEl.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetQuiz() {
+  buildQuiz();
+  window.scrollTo({top: document.getElementById('quiz').offsetTop - 60, behavior:'smooth'});
+}
+
+// Init
+buildQuiz();
+</script>
+</body>
+</html>
